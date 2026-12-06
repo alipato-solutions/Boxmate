@@ -1,0 +1,26 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+interface Props { title?: string; description?: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <SEO title={title} description={description} />
+  <meta name="theme-color" content="#0b0f12">
+  <script is:inline>
+    // Reveal animations only when JS runs and motion is allowed; failsafe shows everything if motion never starts.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js');
+      setTimeout(function () { if (!window.__motion) document.documentElement.classList.add('revealed-all'); }, 3000);
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <slot />
+</body>
+</html>

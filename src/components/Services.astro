@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import services from '../data/services.json';
+import racks from '../assets/images/warehouse-racks.jpg';
+import van from '../assets/images/van-unload.jpg';
+import ready from '../assets/images/boxes-labelled.jpg';
+const images: Record<string, ImageMetadata> = { 'warehouse-racks': racks, 'van-unload': van, 'boxes-labelled': ready };
+---
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="wrap layout">
+    <div class="intro">
+      <h2 class="h2" id="services-title" data-split>Warehouse, road and doorstep. <em>One team.</em></h2>
+      <p class="lead" data-reveal>Three services that work alone or together. Keep your stock with us, and every order leaves from the same place it was packed.</p>
+      <a class="btn btn-primary" href="#contact" data-reveal>Get a quote <Icon name="arrow" strokeWidth={2.2} /></a>
+    </div>
+    <ol class="rows">
+      {services.map((s) => (
+        <li class="row" data-reveal tabindex="0">
+          <span class="tag mono">{s.tag}</span>
+          <div class="body">
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+            <ul class="points">
+              {s.points.map((p) => <li><Icon name="check" strokeWidth={2.2} />{p}</li>)}
+            </ul>
+          </div>
+          <div class="frame shot">
+            <Image src={images[s.image]} alt={s.alt} widths={[480, 800]} sizes="(max-width: 760px) 100vw, 320px" />
+          </div>
+          <span class="arrow" aria-hidden="true"><Icon name="arrow" strokeWidth={2.2} /></span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .services { background: var(--steel); padding-block: var(--section); }
+  .layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .intro { position: sticky; top: 120px; display: grid; gap: 28px; justify-items: start; }
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .row { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr) 0px 40px; gap: 20px; padding: 36px 20px 36px 12px; border-bottom: 1px solid var(--line); outline: none; transition: background-color .4s var(--ease), grid-template-columns .6s var(--ease-out); }
+  .row:hover, .row:focus-visible { background: var(--steel-2); grid-template-columns: 84px minmax(0, 1fr) 220px 40px; }
+  .row:focus-visible { box-shadow: inset 0 0 0 2px var(--lime); }
+  .tag { color: var(--lime); padding-top: 12px; }
+  h3 { font-size: clamp(26px, 2.6vw, 36px); font-weight: 650; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 12px; transition: transform .45s var(--ease); }
+  .row:hover h3, .row:focus-visible h3 { transform: translateX(8px); }
+  .body p { color: var(--mist); max-width: 34em; }
+  .points { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; }
+  .points li { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #d6dcdf; }
+  .points :global(svg) { width: 16px; height: 16px; color: var(--lime); }
+  .shot { height: 168px; align-self: center; clip-path: inset(0 0 0 100% round var(--r-media)); transition: clip-path .7s var(--ease-out); }
+  .row:hover .shot, .row:focus-visible .shot { clip-path: inset(0 0 0 0 round var(--r-media)); }
+  .arrow { padding-top: 10px; color: var(--mist); transition: color .3s, transform .4s var(--ease); }
+  .arrow :global(svg) { width: 26px; height: 26px; }
+  .row:hover .arrow, .row:focus-visible .arrow { color: var(--lime); transform: translateX(4px) rotate(-45deg); }
+
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: 1fr; }
+    .intro { position: static; }
+  }
+  @media (max-width: 760px) {
+    .row, .row:hover, .row:focus-visible { grid-template-columns: 1fr; gap: 14px; padding: 28px 0; background: none; }
+    .row:hover h3 { transform: none; }
+    .shot { order: -1; height: 200px; clip-path: none; }
+    .tag { padding-top: 0; }
+    .arrow { display: none; }
+  }
+</style>

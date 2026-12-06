@@ -1,0 +1,14 @@
+---
+import { getSite } from '../lib/site';
+interface Props { title?: string; description?: string }
+const site = await getSite();
+const title = Astro.props.title || site.seo.title || site.name;
+const description = Astro.props.description || site.seo.description;
+---
+<title>{title}</title>
+<meta name="description" content={description}>
+<!-- Proposal demo: keep it out of search engines until the client approves and launches. -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>

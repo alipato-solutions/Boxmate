@@ -1,0 +1,8 @@
+[
+  { "q": "Do you take small sellers, or only big companies?", "a": "Both. Warehousing is for B2B and B2C: we store pallets for distributors and a few shelves for online shops just starting out." },
+  { "q": "What is the cut-off for same day delivery?", "a": "Orders booked by 12:00 noon go out the same day to Cavite and Metro Manila. Orders after the cut-off go out first thing the next day." },
+  { "q": "Where do you deliver?", "a": "Same day delivery covers Cavite, Metro Manila and nearby Laguna. Domestic delivery covers Luzon, Visayas and Mindanao through our courier partners." },
+  { "q": "Can you pack my online orders for me?", "a": "Yes. We pick, pack and label each order from your stored inventory, then hand it to the right delivery service." },
+  { "q": "How is my stock kept safe?", "a": "Our warehouse is gated and CCTV-monitored 24/7, and every item is counted in and out by SKU." },
+  { "q": "How do I get a quote?", "a": "Tell us what you sell, roughly how much stock you have, and how many orders you ship a month. We'll reply with a rate for storage and delivery." }
+]

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boxmate: two directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hanken+Grotesk:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;margin:0 auto;background:#888;font-family:system-ui}
+.tag{position:sticky;top:0;z-index:9;background:#111;color:#fff;font:600 15px/1 system-ui;padding:14px 24px;letter-spacing:.02em}
+.cap{font:500 12.5px/1.4 ui-monospace,monospace;color:inherit;opacity:.75}
+.note{font:500 13px/1.45 system-ui;background:#fff8c4;color:#333;border:1px dashed #b9a500;padding:10px 14px;border-radius:8px;max-width:420px}
+
+/* ============ A: KRAFT & LABEL ============ */
+.A{--paper:#f4eee4;--kraft:#d6ad74;--kraft-d:#a77a3e;--ink:#1c1a16;--tape:#ff5b1f;--white:#fffdf9;background:var(--paper);color:var(--ink);font-family:Archivo,sans-serif;font-variation-settings:'wdth' 100}
+.A .disp{font-family:Archivo;font-weight:850;font-variation-settings:'wdth' 125;letter-spacing:-.035em;line-height:.88;text-transform:uppercase}
+.A header{display:flex;align-items:center;justify-content:space-between;padding:28px 64px}
+.A .word{font-family:Archivo;font-weight:900;font-variation-settings:'wdth' 125;font-size:26px;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.A .word i{width:22px;height:22px;background:var(--tape);border-radius:4px;display:inline-block;transform:rotate(-8deg)}
+.A nav{display:flex;gap:6px;font-weight:600;font-size:15.5px}
+.A nav a{padding:10px 16px;border-radius:999px;color:var(--ink);text-decoration:none}
+.A nav a.cta{background:var(--ink);color:var(--paper)}
+.A .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;padding:40px 64px 96px;position:relative}
+.A h1{font-size:118px}
+.A h1 span{display:block}
+.A h1 .o{color:#cf3f0a}
+.A .lead{font-size:21px;line-height:1.5;max-width:30em;margin:34px 0 38px;font-weight:500;color:#4a4439}
+.A .btns{display:flex;gap:14px}
+.A .btn{display:inline-flex;align-items:center;gap:12px;padding:19px 30px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none}
+.A .btn.p{background:var(--tape);color:#1c1a16}
+.A .btn.g{border:2px solid var(--ink);color:var(--ink)}
+.A .chips{display:flex;gap:10px;margin-top:42px;font-weight:600;font-size:14px}
+.A .chips span{padding:8px 14px;border-radius:999px;background:var(--white);border:1.5px dashed var(--kraft-d)}
+.A .photo{position:relative;height:640px;border-radius:28px;background:repeating-linear-gradient(135deg,#cfa46a 0 14px,#d6ad74 14px 28px);display:flex;align-items:flex-end;padding:22px;color:#3b2a12}
+.A .label{position:absolute;left:-70px;bottom:70px;width:330px;background:var(--white);border-radius:14px;padding:22px 22px 18px;box-shadow:0 30px 60px rgba(80,50,10,.28);transform:rotate(-4deg);font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.5}
+.A .label b{display:block;font:850 30px/0.95 Archivo;font-variation-settings:'wdth' 125;letter-spacing:-.03em;text-transform:uppercase;margin:4px 0 12px}
+.A .label .row{display:flex;justify-content:space-between;border-top:1.5px dashed #c9b89c;padding:8px 0}
+.A .bar{height:46px;margin-top:8px;background:repeating-linear-gradient(90deg,#1c1a16 0 3px,transparent 3px 5px,#1c1a16 5px 6px,transparent 6px 9px,#1c1a16 9px 13px,transparent 13px 15px)}
+.A .tape{position:absolute;right:60px;top:-18px;width:190px;height:44px;background:rgba(255,91,31,.88);transform:rotate(8deg);display:flex;align-items:center;justify-content:center;font:850 13px Archivo;letter-spacing:.14em;color:#1c1a16}
+.A .svc{background:var(--kraft);padding:120px 64px}
+.A .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:64px}
+.A .head h2{font-size:96px}
+.A .head p{max-width:26em;font-size:19px;line-height:1.55;font-weight:500}
+.A .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.A .card{background:var(--white);border-radius:24px;padding:16px 16px 30px;box-shadow:0 24px 50px rgba(90,55,10,.25)}
+.A .card:nth-child(2){transform:translateY(56px)}
+.A .obj{height:300px;border-radius:16px;background:#efe6d6;display:flex;align-items:flex-end;padding:16px;margin-bottom:22px}
+.A .card h3{font:850 40px/.9 Archivo;font-variation-settings:'wdth' 125;text-transform:uppercase;letter-spacing:-.03em;margin:0 8px 12px}
+.A .card p{margin:0 8px;font-size:16.5px;line-height:1.5;color:#4a4439}
+.A footer{background:var(--ink);color:var(--paper);padding:48px 64px;display:flex;justify-content:space-between;align-items:center}
+.A footer .word{color:var(--paper)}
+
+/* ============ B: NIGHT ROUTE ============ */
+.B{--ink:#0b0f12;--steel:#151c21;--line:rgba(255,255,255,.14);--lime:#d4ff3a;--mist:#aab4ba;background:var(--ink);color:#f2f4f2;font-family:'Hanken Grotesk',sans-serif}
+.B .stage{position:relative;height:900px;background:linear-gradient(90deg,rgba(11,15,18,.92) 0%,rgba(11,15,18,.55) 55%,rgba(11,15,18,.2) 100%),linear-gradient(0deg,rgba(11,15,18,.95),transparent 45%),repeating-linear-gradient(135deg,#2b353c 0 16px,#262f35 16px 32px);overflow:hidden}
+.B .phcap{position:absolute;right:40px;top:110px;color:#c9d1d5}
+.B .rails{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);margin:0 64px;pointer-events:none}
+.B .rails i{border-left:1px solid var(--line);position:relative}
+.B .rails i:last-child{border-right:1px solid var(--line)}
+.B .rails i::before{content:"";position:absolute;left:-4px;top:96px;width:7px;height:7px;background:var(--lime)}
+.B header{position:relative;display:flex;justify-content:space-between;align-items:center;padding:30px 64px}
+.B .word{font-weight:800;font-size:24px;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.B .word i{width:12px;height:12px;background:var(--lime);display:inline-block}
+.B nav{display:flex;gap:4px;font-size:15px;font-weight:500}
+.B nav a{color:#dfe5e7;text-decoration:none;padding:10px 16px;border-radius:8px}
+.B nav a.cta{border:1px solid var(--lime);color:var(--lime)}
+.B .copy{position:absolute;left:64px;bottom:88px;width:820px}
+.B h1{font-size:88px;line-height:.92;font-weight:700;letter-spacing:-.045em}
+.B h1 em{font-style:normal;color:var(--lime)}
+.B .lead{font-size:20px;line-height:1.55;color:var(--mist);max-width:34em;margin:30px 0 36px}
+.B .btn{display:inline-flex;gap:12px;align-items:center;padding:18px 28px;border-radius:10px;font-weight:600;font-size:16.5px;text-decoration:none}
+.B .btn.p{background:var(--lime);color:#0b0f12}
+.B .btn.g{border:1px solid rgba(255,255,255,.35);color:#fff;margin-left:10px}
+.B .track{position:absolute;right:64px;bottom:88px;width:360px;background:rgba(11,15,18,.62);border:1px solid var(--line);border-radius:14px;padding:22px;font-family:'IBM Plex Mono';font-size:13px;color:var(--mist);backdrop-filter:blur(10px)}
+.B .track b{color:#fff;font-weight:500}
+.B .step{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.B .dot{width:10px;height:10px;border-radius:50%;margin-top:4px;background:var(--lime)}
+.B .dot.off{background:transparent;border:1.5px solid var(--mist);box-shadow:none}
+.B .svc{background:var(--steel);padding:120px 64px;display:grid;grid-template-columns:1fr 1.1fr;gap:72px}
+.B h2{font-size:76px;line-height:.95;font-weight:700;letter-spacing:-.04em}
+.B .rows a{display:grid;grid-template-columns:90px 1fr 40px;gap:22px;align-items:start;padding:30px 0;border-top:1px solid var(--line);color:#f2f4f2;text-decoration:none}
+.B .rows a:last-child{border-bottom:1px solid var(--line)}
+.B .rows small{font-family:'IBM Plex Mono';color:var(--lime);font-size:13px;padding-top:10px}
+.B .rows h3{font-size:36px;font-weight:650;letter-spacing:-.03em;margin-bottom:8px}
+.B .rows p{color:var(--mist);font-size:17px;line-height:1.55;max-width:32em}
+.B .map{margin-top:40px;height:300px;border-radius:16px;border:1px solid var(--line);background:#10161a;display:flex;align-items:flex-end;padding:18px;color:var(--mist)}
+.B footer{padding:44px 64px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);color:var(--mist)}
+</style>
+</head>
+<body>
+
+<div class="tag">DIRECTION B · "Night Route": a full-bleed warehouse photo under a precise grid, live tracking card, a route that draws itself · no 3D</div>
+<section class="B">
+  <div class="stage">
+    <span class="cap phcap">photo: loading dock at dusk, a van backed in, pallets of cartons, cool light</span>
+    <div class="rails"><i></i><i></i><i></i><i></i></div>
+    <header>
+      <div class="word"><i></i>Boxmate</div>
+      <nav><a>Services</a><a>How it works</a><a>Coverage</a><a>About</a><a>FAQ</a><a class="cta">Get a quote</a></nav>
+    </header>
+    <div class="copy">
+      <h1>From our racks in Cavite to your customer's door. <em>Same day.</em></h1>
+      <p class="lead">Boxmate is a fulfillment center in General Trias, Cavite: warehousing for B2B and B2C, domestic delivery and same day delivery, run by one team.</p>
+      <a class="btn p">Get a quote →</a><a class="btn g">See our services</a>
+    </div>
+    <div class="track">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>BX-1207-0412</b><span style="color:var(--lime)">On the way</span></div>
+      <div class="step"><span class="dot"></span><div><b>Picked &amp; packed</b><br>General Trias hub · 10:42</div></div>
+      <div class="step"><span class="dot"></span><div><b>Out for delivery</b><br>CAVITEX northbound · 11:05</div></div>
+      <div class="step"><span class="dot off"></span><div><b>Delivered</b><br>Makati City · same day</div></div>
+    </div>
+  </div>
+  <div class="svc">
+    <div>
+      <h2>Warehouse, road and doorstep. One team.</h2>
+      <div class="map"><span class="cap">route map: General Trias hub with lines drawing out to Imus, Dasmariñas, Manila, Makati, Laguna as you scroll</span></div>
+      <p class="note" style="margin-top:20px">Motion: headline lines mask up from the bottom; the tracking card types in step by step; grid rails draw down on load; rows slide their arrow and turn lime on hover; route lines draw with scroll.</p>
+    </div>
+    <div class="rows">
+      <a><small>/ store</small><div><h3>Warehousing (B2B and B2C)</h3><p>Racked, secured space for pallets or small items, with stock counts you can see.</p></div><span>→</span></a>
+      <a><small>/ ship</small><div><h3>Domestic delivery</h3><p>Nationwide parcels and bulk freight through trusted courier partners.</p></div><span>→</span></a>
+      <a><small>/ rush</small><div><h3>Same day delivery</h3><p>Orders in by noon reach Cavite and Metro Manila customers the same day.</p></div><span>→</span></a>
+    </div>
+  </div>
+  <footer><div class="word" style="color:#fff"><i></i>Boxmate</div><span>General Trias, Cavite</span></footer>
+</section>
+</body>
+</html>

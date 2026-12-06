@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import racks from '../assets/images/warehouse-racks.jpg';
+import label from '../assets/images/box-label.jpg';
+const promises = [
+  { title: 'Counted in, counted out', text: 'Every item is logged by SKU when it arrives and when it leaves.' },
+  { title: 'Packed like it is ours', text: 'Right box, right fill, sealed and labelled before it hits the road.' },
+  { title: 'A real person replies', text: 'You talk to the team that handles your stock, not a ticket queue.' },
+];
+---
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="wrap layout">
+    <div class="pics">
+      <div class="frame big" data-reveal>
+        <Image src={racks} alt="Long warehouse aisle with racks of cartons on both sides" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 50vw" />
+      </div>
+      <div class="frame small" data-reveal>
+        <Image src={label} alt="A sealed cardboard shipping box with a blank address label" widths={[400, 700]} sizes="(max-width: 900px) 50vw, 22vw" />
+      </div>
+    </div>
+    <div class="copy">
+      <h2 class="h2" id="about-title" data-split>Built in General Trias, for businesses that ship.</h2>
+      <p class="lead" data-reveal>Boxmate started with a simple idea: sellers in Cavite should not have to choose between renting a warehouse, hiring packers and chasing couriers. We do all three under one roof, so you can get back to selling.</p>
+      <p class="body" data-reveal>We are a new team, and we run it hands-on. Your stock sits on our racks, your orders are packed at our tables, and your parcels leave from our dock, whether they're going across town today or across the country this week.</p>
+      <ul class="promises">
+        {promises.map((p) => (
+          <li data-reveal>
+            <span class="tick" aria-hidden="true"></span>
+            <div><h3>{p.title}</h3><p>{p.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { background: var(--paper); color: var(--ink); padding-block: var(--section); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .pics { position: relative; padding-bottom: 80px; padding-right: 60px; }
+  .big { aspect-ratio: 4 / 5; }
+  .small { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 1; border: 8px solid var(--paper); border-radius: 22px; box-shadow: 0 24px 50px rgba(11,15,18,.22); }
+  .copy { display: grid; gap: 24px; }
+  .lead { color: var(--ink); }
+  .body { color: var(--paper-soft); max-width: 36em; }
+  .promises { display: grid; margin-top: 8px; }
+  .promises li { display: flex; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line-dark); transition: padding-left .35s var(--ease); }
+  .promises li:hover { padding-left: 8px; }
+  .tick { flex: none; width: 10px; height: 10px; background: var(--ink); margin-top: 9px; transition: background-color .3s, transform .35s var(--ease); }
+  .promises li:hover .tick { background: var(--lime-deep); transform: rotate(45deg); }
+  h3 { font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
+  .promises p { color: var(--paper-soft); font-size: 16px; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .pics { padding-right: 40px; padding-bottom: 60px; }
+  }
+</style>

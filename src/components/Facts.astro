@@ -1,0 +1,37 @@
+---
+const facts = [
+  { value: '1,500', count: 1500, unit: 'sqm', label: 'Racked storage in General Trias' },
+  { value: '12:00', count: 12, unit: 'nn', label: 'Same day booking cut-off', time: true },
+  { value: '3', count: 3, unit: 'services', label: 'Storage, packing and delivery, one team' },
+  { value: '24/7', count: 24, unit: 'CCTV', label: 'Gated, monitored warehouse', slash: true },
+];
+---
+<section class="facts" aria-label="Boxmate at a glance">
+  <ul class="wrap grid">
+    {facts.map((f) => (
+      <li data-reveal>
+        <p class="num"><span data-count={f.count} data-format={f.time ? 'time' : f.slash ? 'slash' : 'num'}>{f.value}</span><span class="unit mono">{f.unit}</span></p>
+        <p class="label">{f.label}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .facts { background: var(--ink); border-bottom: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  li { padding: 40px 28px 44px; border-left: 1px solid var(--line); position: relative; transition: background-color .35s var(--ease); }
+  li:last-child { border-right: 1px solid var(--line); }
+  li::before { content: ""; position: absolute; left: -4px; top: -4px; width: 7px; height: 7px; background: var(--lime); transform: scale(0); transition: transform .35s var(--ease); }
+  li:hover { background: var(--steel); }
+  li:hover::before { transform: scale(1); }
+  .num { display: flex; align-items: baseline; gap: 10px; font-size: clamp(40px, 4.4vw, 64px); font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .unit { color: var(--lime); font-size: 14px; letter-spacing: 0; }
+  .label { color: var(--mist); margin-top: 14px; font-size: 16px; max-width: 18em; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    li { border-bottom: 1px solid var(--line); padding: 28px 18px 30px; }
+    li:nth-child(2) { border-right: 1px solid var(--line); }
+    li:nth-child(n+3) { border-bottom: 0; }
+  }
+</style>

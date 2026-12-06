@@ -1,0 +1,65 @@
+---
+import { getSite, primaryContact } from '../lib/site';
+import Icon from './Icon.astro';
+const site = await getSite();
+const cta = primaryContact(site);
+const mapUrl = 'https://www.google.com/maps/search/?api=1&query=General+Trias%2C+Cavite';
+const prep = [
+  'What you sell and how big the items are',
+  'About how much stock you want us to keep',
+  'How many orders you ship in a month',
+  'Where your customers usually are',
+];
+---
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap layout">
+    <div class="copy">
+      <h2 id="contact-title" data-split>Let's move your boxes.</h2>
+      <p class="lead" data-reveal>Tell us a little about your business and we'll send a rate for storage, packing and delivery. Have these ready and your quote is quick:</p>
+      <ol class="prep">
+        {prep.map((p, i) => <li data-reveal><span class="mono">0{i + 1}</span>{p}</li>)}
+      </ol>
+    </div>
+
+    <aside class="card" data-reveal>
+      <div class="row">
+        <Icon name="pin" />
+        <div><span class="mono">Warehouse</span><p class="big">{site.address}</p></div>
+      </div>
+      <div class="row">
+        <Icon name="clock" />
+        <div><span class="mono">Hours</span><p>Monday to Saturday, 8:00 am to 6:00 pm</p><p class="soft">Same day bookings until 12:00 noon</p></div>
+      </div>
+      <div class="actions">
+        {cta && <a class="btn btn-ink" href={cta.href}>{cta.label} <Icon name="arrow" strokeWidth={2.2} /></a>}
+        <a class="btn btn-ink" href={mapUrl} target="_blank" rel="noopener">Find us on Google Maps <Icon name="arrow" strokeWidth={2.2} /></a>
+      </div>
+      {!cta && <p class="soft note">Our phone line and email open with our launch. Until then, drop by our warehouse in General Trias.</p>}
+    </aside>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--lime); color: var(--ink); padding-block: var(--section); }
+  .contact :global(:focus-visible) { outline-color: var(--ink); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr); gap: clamp(40px, 6vw, 96px); align-items: end; }
+  h2 { font-size: clamp(52px, 8vw, 120px); font-weight: 700; letter-spacing: -.05em; line-height: .92; margin-bottom: 32px; }
+  .lead { color: #26300a; margin-bottom: 28px; }
+  .prep { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid rgba(11,15,18,.25); }
+  .prep li { display: flex; gap: 18px; align-items: baseline; padding: 14px 0; border-bottom: 1.5px solid rgba(11,15,18,.25); font-size: 18px; font-weight: 500; transition: padding-left .35s var(--ease); }
+  .prep li:hover { padding-left: 8px; }
+  .prep .mono { color: #3d4a10; }
+  .card { background: var(--ink); color: var(--white); border-radius: var(--r-card); padding: clamp(24px, 3vw, 36px); display: grid; gap: 4px; box-shadow: 0 30px 60px rgba(40,60,0,.3); transition: transform .4s var(--ease); }
+  .card:hover { transform: translateY(-4px) rotate(-.5deg); }
+  .row { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .row > :global(svg) { flex: none; width: 24px; height: 24px; color: var(--lime); margin-top: 2px; }
+  .row .mono { color: var(--lime); display: block; margin-bottom: 4px; }
+  .big { font-size: 24px; font-weight: 650; letter-spacing: -.02em; }
+  .soft { color: var(--mist); font-size: 15.5px; }
+  .actions { display: grid; gap: 10px; margin-top: 22px; }
+  .card .btn-ink { background: var(--lime); color: var(--ink); justify-content: space-between; }
+  .card .btn-ink:hover, .card .btn-ink:focus-visible { background: #e0ff6b; }
+  .card :global(:focus-visible) { outline-color: var(--lime); }
+  .note { margin-top: 14px; }
+  @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+</style>

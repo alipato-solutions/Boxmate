@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import hero from '../assets/images/hero-dock.jpg';
+const steps = [
+  { title: 'Picked & packed', meta: 'General Trias hub · 10:42', done: true },
+  { title: 'Out for delivery', meta: 'CAVITEX northbound · 11:05', done: true },
+  { title: 'Delivered', meta: 'Makati City · 15:30, same day', done: false },
+];
+---
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="media" data-parallax>
+    <Image src={hero} alt="A forklift loading pallets of boxes, seen from inside a truck at a warehouse loading dock" widths={[800, 1400, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="rails wrap" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div class="content wrap">
+    <div class="copy">
+      <h1 id="hero-title" data-hero-title>
+        <span class="split-line"><span>Stored in Cavite.</span></span>
+        <span class="split-line"><span><em>Delivered same&nbsp;day.</em></span></span>
+      </h1>
+      <p class="lead" data-hero-fade>Boxmate is a logistics and fulfillment center in General Trias, Cavite. We store your stock, pack your orders and deliver them across the country, or across town the same day.</p>
+      <div class="actions" data-hero-fade>
+        <a class="btn btn-primary" href="#contact">Get a quote <Icon name="arrow" strokeWidth={2.2} /></a>
+        <a class="btn btn-ghost" href="#services">See our services</a>
+      </div>
+    </div>
+
+    <aside class="track" aria-label="Example of a same day delivery" data-track>
+      <div class="track-head mono"><b>BX-1207-0412</b><span class="status" data-track-status>On the way</span></div>
+      <ol>
+        {steps.map((s) => (
+          <li class:list={['step', { done: s.done }]} data-track-step>
+            <span class="dot" aria-hidden="true"></span>
+            <div class="mono"><b data-type>{s.title}</b><span data-type>{s.meta}</span></div>
+          </li>
+        ))}
+      </ol>
+      <div class="track-bar" aria-hidden="true"><span data-track-bar></span></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: max(100svh, 740px); display: flex; align-items: flex-end; overflow: clip; isolation: isolate; background: var(--ink); }
+  .media { position: absolute; inset: -6% 0 0; z-index: -3; }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .shade { position: absolute; inset: 0; z-index: -2; background:
+    linear-gradient(90deg, rgba(11,15,18,.94) 0%, rgba(11,15,18,.7) 45%, rgba(11,15,18,.25) 100%),
+    linear-gradient(0deg, rgba(11,15,18,1) 0%, rgba(11,15,18,0) 50%),
+    linear-gradient(180deg, rgba(11,15,18,.7) 0%, rgba(11,15,18,0) 22%); }
+  .rails { position: absolute; inset: 0; z-index: -1; display: grid; grid-template-columns: repeat(4, 1fr); pointer-events: none; }
+  .rails i { position: relative; border-left: 1px solid var(--line); transform-origin: top; }
+  .rails i:last-child { border-right: 1px solid var(--line); }
+  .rails i::before { content: ""; position: absolute; left: -4px; top: 118px; width: 7px; height: 7px; background: var(--lime); }
+  .rails i:nth-child(2)::before { top: auto; bottom: 34%; }
+  .rails i:nth-child(4)::before { top: 46%; }
+
+  .content { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: end; padding-bottom: clamp(56px, 8vh, 96px); padding-top: 140px; }
+  h1 { font-size: clamp(46px, 6.4vw, 92px); font-weight: 700; line-height: .95; letter-spacing: -.045em; margin-bottom: 28px; }
+  h1 em { font-style: normal; color: var(--lime); }
+  .lead { margin-bottom: 36px; color: #c3ccd0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .track { background: rgba(11, 15, 18, .66); border: 1px solid var(--line); border-radius: var(--r-card); padding: 22px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--mist); box-shadow: 0 30px 60px rgba(0,0,0,.35); transition: transform .4s var(--ease), border-color .4s var(--ease); }
+  .track:hover { transform: translateY(-4px); border-color: rgba(212,255,58,.45); }
+  .track-head { display: flex; justify-content: space-between; margin-bottom: 10px; }
+  .track-head b { color: var(--white); font-weight: 500; }
+  .status { color: var(--lime); }
+  .step { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); min-height: 64px; }
+  .step .mono { display: flex; flex-direction: column; }
+  .step b { color: var(--white); font-weight: 500; }
+  .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; border: 1.5px solid var(--mist); transition: background-color .4s, border-color .4s, transform .4s var(--ease); }
+  .step.done .dot { background: var(--lime); border-color: var(--lime); }
+  .track-bar { height: 3px; border-radius: 3px; background: var(--line); margin-top: 6px; overflow: hidden; }
+  .track-bar span { display: block; height: 100%; width: 66%; background: var(--lime); transform-origin: left; }
+
+  @media (max-width: 1000px) {
+    .content { grid-template-columns: 1fr; gap: 36px; }
+    .track { max-width: 420px; }
+    .rails { grid-template-columns: repeat(2, 1fr); }
+    .rails i:nth-child(n+3) { display: none; }
+    .rails i:nth-child(2) { border-right: 1px solid var(--line); }
+  }
+  @media (max-width: 760px) {
+    .content { padding-top: 120px; }
+    .rails i::before { top: 92px; }
+    .rails i:nth-child(2)::before { display: none; }
+    .actions .btn { flex: 1 1 100%; }
+    .shade { background: linear-gradient(0deg, rgba(11,15,18,1) 0%, rgba(11,15,18,.82) 55%, rgba(11,15,18,.45) 100%); }
+  }
+</style>

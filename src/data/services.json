@@ -1,0 +1,11 @@
+[
+  { "tag": "/ store", "name": "Warehousing (B2B and B2C)", "image": "warehouse-racks", "alt": "Tall warehouse racks stacked with cartons along a long aisle",
+    "text": "Racked, secured space in General Trias for pallets, cartons or small items. We receive your stock, label every SKU and keep counts you can check any time.",
+    "points": ["Pallet, shelf and bin storage", "Inventory tracked per SKU", "Bulk B2B stock or small B2C orders"] },
+  { "tag": "/ ship", "name": "Domestic delivery", "image": "van-unload", "alt": "A delivery van being unloaded with stacked yellow crates on a city street",
+    "text": "Parcels and bulk shipments to customers and branches across the Philippines, booked, packed and tracked by one team.",
+    "points": ["Luzon, Visayas and Mindanao", "Parcels to pallets", "Proof of delivery on every drop"] },
+  { "tag": "/ rush", "name": "Same day delivery", "image": "boxes-labelled", "alt": "Two sealed cardboard boxes with shipping labels, stacked and ready to go",
+    "text": "Orders booked by 12:00 noon reach customers in Cavite and Metro Manila the same day, by rider or van.",
+    "points": ["12:00 nn booking cut-off", "Cavite and Metro Manila", "Rider or van, by size"] }
+]

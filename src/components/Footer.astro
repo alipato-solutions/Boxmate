@@ -1,0 +1,44 @@
+---
+import { getSite } from '../lib/site';
+const site = await getSite();
+const links = [
+  { href: '#services', label: 'Services' },
+  { href: '#how', label: 'How it works' },
+  { href: '#coverage', label: 'Coverage' },
+  { href: '#about', label: 'About' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#contact', label: 'Get a quote' },
+];
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <p class="pitch">Warehousing (B2B and B2C), domestic delivery and same day delivery from {site.address}.</p>
+      <nav aria-label="Footer"><ul>{links.map((l) => <li><a class="tlink" href={l.href}>{l.label}</a></li>)}</ul></nav>
+      <div class="services mono">
+        <span>Warehousing (B2B and B2C)</span>
+        <span>Domestic delivery</span>
+        <span>Same day delivery</span>
+      </div>
+    </div>
+    <a class="mark" href="#top" aria-label={`${site.name}, back to top`}><span aria-hidden="true">{site.name}</span></a>
+    <div class="bottom mono">
+      <span>© 2026 {site.name}</span>
+      <span>{site.address}, Philippines</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); padding-top: clamp(72px, 8vw, 112px); border-top: 1px solid var(--line); }
+  .top { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; padding-bottom: 56px; }
+  .pitch { font-size: 22px; font-weight: 500; letter-spacing: -.02em; max-width: 20em; }
+  ul { display: grid; gap: 10px; }
+  ul a { color: var(--mist); }
+  .services { display: grid; gap: 10px; color: var(--mist); align-content: start; }
+  .mark { display: block; text-decoration: none; line-height: .8; padding-bottom: 24px; }
+  .mark span { display: block; font-size: clamp(80px, 21vw, 340px); font-weight: 800; letter-spacing: -.04em; color: rgba(255,255,255,.08); transition: color .6s var(--ease-out), transform .8s var(--ease-out); transform-origin: left bottom; }
+  .mark:hover span, .mark:focus-visible span { color: var(--lime); transform: translateY(-6px); }
+  .bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 28px; border-top: 1px solid var(--line); color: var(--mist); }
+  @media (max-width: 900px) { .top { grid-template-columns: 1fr 1fr; } .pitch { grid-column: 1 / -1; } }
+</style>

@@ -1,0 +1,44 @@
+---
+import faq from '../data/faq.json';
+---
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap layout">
+    <div class="intro">
+      <h2 class="h2" id="faq-title" data-split>Questions sellers ask us.</h2>
+      <p class="lead" data-reveal>Something else on your mind? Ask it when you get a quote.</p>
+    </div>
+    <div class="list">
+      {faq.map((f) => (
+        <details data-reveal>
+          <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { background: var(--steel); padding-block: var(--section); }
+  .layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .intro { position: sticky; top: 120px; display: grid; gap: 24px; }
+  .list { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 4px; cursor: pointer; font-size: clamp(19px, 1.6vw, 23px); font-weight: 600; letter-spacing: -.02em; transition: color .25s, padding-left .35s var(--ease); }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, summary:focus-visible { color: var(--lime); padding-left: 10px; }
+  i { position: relative; flex: none; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; transition: transform .4s var(--ease), border-color .3s, background-color .3s; }
+  i::before, i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; translate: -50% -50%; transition: transform .4s var(--ease); }
+  i::after { transform: rotate(90deg); }
+  summary:hover i, summary:focus-visible i { border-color: var(--lime); }
+  details[open] i { background: var(--lime); border-color: var(--lime); color: var(--ink); transform: rotate(180deg); }
+  details[open] i::after { transform: rotate(0deg); }
+  details p { color: var(--mist); padding: 0 60px 28px 4px; max-width: 40em; }
+  details[open] p { animation: open .45s var(--ease-out); }
+  @keyframes open { from { opacity: 0; transform: translateY(-8px); } }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .intro { position: static; }
+    details p { padding-right: 8px; }
+  }
+</style>
