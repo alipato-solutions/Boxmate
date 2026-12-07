@@ -1,0 +1,738 @@
+---
+import { getSite, primaryContact } from '../lib/site';
+import Icon from './Icon.astro';
+
+const site = await getSite();
+const cta = primaryContact(site);
+const messengerUrl = site.messenger || site.facebook || '';
+const hasMessenger = Boolean(messengerUrl);
+const messengerHref = messengerUrl || '#contact';
+
+const quickTopics = [
+  'Same day cut-off',
+  'Warehousing (B2B/B2C)',
+  'Delivery areas',
+  'Get a quote',
+  'Warehouse hours',
+];
+---
+
+<div
+  class="floating-dock"
+  data-chat-root
+  data-address={site.address}
+  data-has-messenger={hasMessenger ? 'true' : 'false'}
+  data-messenger-url={messengerUrl}
+  data-cta-href={cta?.href || ''}
+  data-cta-label={cta?.label || ''}
+>
+  <section
+    class="chat-panel"
+    id="boxmate-chat-panel"
+    aria-label="Boxmate assistant chat"
+    hidden
+    data-chat-panel
+  >
+    <header class="chat-head">
+      <div class="chat-id">
+        <i class="chat-mark" aria-hidden="true"></i>
+        <div>
+          <p class="chat-title">{site.name} Assistant</p>
+          <p class="chat-status mono">General Trias Hub · Online</p>
+        </div>
+      </div>
+      <div class="chat-head-actions">
+        <button class="chat-reset mono" type="button" data-chat-reset aria-label="Reset conversation">
+          Reset
+        </button>
+        <button class="chat-close" type="button" data-chat-close aria-label="Close chat">
+          <Icon name="close" />
+        </button>
+      </div>
+    </header>
+
+    <div class="chat-messages" role="log" aria-live="polite" data-chat-messages data-lenis-prevent>
+      <div class="msg msg-bot">
+        <p>Hi! I'm the {site.name} assistant. Ask me about warehousing, same day delivery, coverage, or how to get a quote.</p>
+      </div>
+    </div>
+
+    <div class="chat-quick" aria-label="Suggested questions" data-chat-quick>
+      {quickTopics.map((topic) => (
+        <button class="chip" type="button" data-quick={topic}>{topic}</button>
+      ))}
+    </div>
+
+    <div class="chat-composer" role="group" aria-label="Ask a question">
+      <div class="input-wrap" data-input-wrap>
+        <label class="input-hint" for="boxmate-chat-input">Ask about storage, cut-off, delivery…</label>
+        <input
+          id="boxmate-chat-input"
+          class="chat-input"
+          type="text"
+          autocomplete="off"
+          aria-label="Type your question"
+          data-chat-input
+        />
+      </div>
+      <button class="chat-send" type="button" aria-label="Send message" data-chat-send>
+        <Icon name="arrow" strokeWidth={2.2} />
+      </button>
+    </div>
+  </section>
+
+  <div class="dock-bar" role="region" aria-label="Quick contact">
+    <a
+      class="dock-btn dock-messenger"
+      href={messengerHref}
+      target={hasMessenger ? '_blank' : undefined}
+      rel={hasMessenger ? 'noopener' : undefined}
+      aria-label={hasMessenger ? 'Message Boxmate on Messenger' : 'Messenger opens at launch — go to quote section'}
+      title={hasMessenger ? 'Message us on Messenger' : 'Messenger (opens at launch)'}
+      data-messenger-btn
+    >
+      <Icon name="messenger" />
+      <span class="dock-label">Messenger</span>
+    </a>
+
+    <button
+      class="dock-btn dock-chat"
+      type="button"
+      aria-expanded="false"
+      aria-controls="boxmate-chat-panel"
+      aria-label="Open Boxmate assistant"
+      data-chat-toggle
+    >
+      <span class="icon-open"><Icon name="bot" /></span>
+      <span class="icon-close" hidden><Icon name="close" /></span>
+      <span class="dock-label">Ask {site.name}</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  .floating-dock {
+    --dock-x: clamp(16px, 2.2vw, 28px);
+    --dock-y: clamp(16px, 2.2vw, 28px);
+    position: fixed;
+    right: var(--dock-x);
+    bottom: var(--dock-y);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    pointer-events: none;
+  }
+
+  .dock-bar,
+  .chat-panel {
+    pointer-events: auto;
+  }
+
+  /* Floating button bar */
+  .dock-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: var(--r-control);
+    font-size: 14.5px;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .42);
+    transition: transform .25s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+  }
+
+  .dock-btn :global(svg) {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  .dock-messenger {
+    background: var(--steel);
+    color: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .dock-messenger:hover,
+  .dock-messenger:focus-visible {
+    transform: translateY(-2px);
+    background: var(--steel-2);
+    border-color: var(--lime);
+    color: var(--lime);
+  }
+
+  .dock-chat {
+    background: var(--lime);
+    color: var(--ink);
+    border: 1px solid transparent;
+  }
+
+  .dock-chat:hover,
+  .dock-chat:focus-visible {
+    transform: translateY(-2px);
+    background: #e0ff6b;
+  }
+
+  .dock-chat:active,
+  .dock-messenger:active {
+    transform: translateY(0);
+  }
+
+  .icon-open,
+  .icon-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-open[hidden],
+  .icon-close[hidden] {
+    display: none;
+  }
+
+  /* Chat panel */
+  .chat-panel {
+    width: min(380px, calc(100vw - 32px));
+    max-height: min(540px, calc(100svh - 96px));
+    background: var(--ink);
+    color: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+    transform-origin: bottom right;
+    transition: opacity .25s var(--ease-out), transform .25s var(--ease-out);
+  }
+
+  .chat-panel[hidden] {
+    display: none;
+  }
+
+  .chat-panel.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--steel);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .chat-id {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .chat-mark {
+    width: 10px;
+    height: 10px;
+    background: var(--lime);
+    flex: none;
+  }
+
+  .chat-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    color: var(--white);
+  }
+
+  .chat-status {
+    font-size: 11.5px;
+    color: var(--mist);
+    margin-top: 2px;
+  }
+
+  .chat-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+
+  .chat-reset {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--mist);
+    font-size: 11.5px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color .2s, color .2s, background-color .2s;
+  }
+
+  .chat-reset:hover,
+  .chat-reset:focus-visible {
+    border-color: var(--lime);
+    color: var(--white);
+    background: rgba(212, 255, 58, .08);
+  }
+
+  .chat-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--mist);
+    cursor: pointer;
+    transition: color .2s, background-color .2s, border-color .2s;
+  }
+
+  .chat-close :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .chat-close:hover,
+  .chat-close:focus-visible {
+    color: var(--white);
+    background: var(--steel-2);
+    border-color: var(--line);
+  }
+
+  .chat-messages {
+    flex: 1 1 auto;
+    min-height: 180px;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #3a464d var(--ink);
+  }
+
+  .chat-messages :global(.msg) {
+    max-width: 88%;
+    padding: 10px 13px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .chat-messages :global(.msg-bot) {
+    align-self: flex-start;
+    background: var(--steel);
+    border: 1px solid var(--line);
+    color: var(--white);
+    border-radius: 12px 12px 12px 3px;
+  }
+
+  .chat-messages :global(.msg-user) {
+    align-self: flex-end;
+    background: var(--lime);
+    color: var(--ink);
+    font-weight: 550;
+    border-radius: 12px 12px 3px 12px;
+  }
+
+  .chat-messages :global(.msg-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--lime);
+    text-decoration: none;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(212, 255, 58, .45);
+    transition: color .2s, border-color .2s;
+  }
+
+  .chat-messages :global(.msg-link:hover),
+  .chat-messages :global(.msg-link:focus-visible) {
+    color: var(--white);
+    border-color: var(--lime);
+  }
+
+  .chat-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--line);
+    background: rgba(21, 28, 33, .65);
+  }
+
+  .chip {
+    background: var(--steel);
+    color: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .2s, color .2s, background-color .2s;
+  }
+
+  .chip:hover,
+  .chip:focus-visible {
+    border-color: var(--lime);
+    color: var(--lime);
+    background: var(--steel-2);
+  }
+
+  .chat-composer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+    background: var(--steel);
+  }
+
+  .input-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .input-hint {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--mist);
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: calc(100% - 20px);
+    transition: opacity .15s;
+  }
+
+  .input-wrap.has-value .input-hint,
+  .input-wrap:focus-within .input-hint {
+    opacity: 0;
+  }
+
+  .chat-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    background: var(--ink);
+    color: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14.5px;
+    transition: border-color .2s;
+  }
+
+  .chat-input:hover,
+  .chat-input:focus-visible {
+    border-color: var(--lime);
+  }
+
+  .chat-send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    background: var(--lime);
+    color: var(--ink);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color .2s, transform .2s var(--ease);
+  }
+
+  .chat-send :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .chat-send:hover,
+  .chat-send:focus-visible {
+    background: #e0ff6b;
+    transform: translateY(-1px);
+  }
+
+  .chat-send:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 640px) {
+    .dock-btn {
+      width: 48px;
+      padding: 0;
+    }
+    .dock-label {
+      display: none;
+    }
+    .chat-panel {
+      max-height: min(490px, calc(100svh - 92px));
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-chat-root]');
+  if (root) {
+    const panel = root.querySelector<HTMLElement>('[data-chat-panel]');
+    const toggleBtn = root.querySelector<HTMLButtonElement>('[data-chat-toggle]');
+    const closeBtn = root.querySelector<HTMLButtonElement>('[data-chat-close]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-chat-reset]');
+    const messagesEl = root.querySelector<HTMLElement>('[data-chat-messages]');
+    const inputEl = root.querySelector<HTMLInputElement>('[data-chat-input]');
+    const inputWrap = root.querySelector<HTMLElement>('[data-input-wrap]');
+    const sendBtn = root.querySelector<HTMLButtonElement>('[data-chat-send]');
+    const quickBtns = root.querySelectorAll<HTMLButtonElement>('[data-quick]');
+    const iconOpen = toggleBtn?.querySelector<HTMLElement>('.icon-open');
+    const iconClose = toggleBtn?.querySelector<HTMLElement>('.icon-close');
+
+    const address = root.dataset.address || 'General Trias, Cavite';
+    const hasMessenger = root.dataset.hasMessenger === 'true';
+    const messengerUrl = root.dataset.messengerUrl || '';
+    const ctaHref = root.dataset.ctaHref || '';
+    const ctaLabel = root.dataset.ctaLabel || '';
+    const mapUrl = 'https://www.google.com/maps/search/?api=1&query=General+Trias%2C+Cavite';
+
+    const greetingText = "Hi! I'm the Boxmate assistant. Ask me about warehousing, same day delivery, coverage, or how to get a quote.";
+
+    interface BotReply {
+      text: string;
+      link?: { href: string; label: string; external?: boolean };
+    }
+
+    function getReply(raw: string): BotReply {
+      const q = raw.toLowerCase().trim();
+
+      if (/(same\s*day|cut[\s-]*off|rush|noon|12:00|rider|van)/.test(q)) {
+        return {
+          text: 'Orders booked by 12:00 noon go out the same day to Cavite, Metro Manila and nearby Laguna, by rider or van. Orders after 12:00 noon go out first thing the next day.',
+          link: { href: '#coverage', label: 'See delivery coverage →' },
+        };
+      }
+
+      if (/(warehous|storag|b2b|b2c|pallet|shelf|sku|inventor|pack|fulfill|shopee|lazada|tiktok|small seller)/.test(q)) {
+        return {
+          text: 'Our Warehousing (B2B and B2C) covers pallets for distributors and shelves or bins for online shops. We receive your stock, track every SKU, and pick, pack and label orders for you.',
+          link: { href: '#services', label: 'See all services →' },
+        };
+      }
+
+      if (/(domestic|nationwide|luzon|visayas|mindanao|provinc|courier|proof of delivery|pod)/.test(q)) {
+        return {
+          text: 'Domestic delivery covers Luzon, Visayas and Mindanao through our courier partners, from parcels to pallets, with proof of delivery on every drop.',
+          link: { href: '#services', label: 'See domestic delivery →' },
+        };
+      }
+
+      if (/(where|area|cover|locat|address|cavite|manila|laguna|makati|bgc|imus|bacoor|dasma|general trias|map)/.test(q)) {
+        return {
+          text: `Our fulfillment center is in ${address}, close to CAVITEX, CALAX and Governor's Drive. Same day delivery covers Cavite, Metro Manila and nearby Laguna; domestic covers Luzon, Visayas and Mindanao.`,
+          link: { href: mapUrl, label: 'Find General Trias on Maps →', external: true },
+        };
+      }
+
+      if (/(hour|open|time|sched|sat|sun|mon|close)/.test(q)) {
+        return {
+          text: 'Our warehouse hours are Monday to Saturday, 8:00 am to 6:00 pm. Same day delivery bookings are open until 12:00 noon.',
+          link: { href: '#contact', label: 'Go to quote section →' },
+        };
+      }
+
+      if (/(safe|secur|cctv|gate|guard)/.test(q)) {
+        return {
+          text: 'Our warehouse is gated and CCTV-monitored 24/7, and every item is counted in and out by SKU.',
+          link: { href: '#about', label: 'Read about Boxmate →' },
+        };
+      }
+
+      if (/(quote|price|pricing|rate|cost|how much|book|start|inquir)/.test(q)) {
+        return {
+          text: 'To get a quick rate, have four things ready: what you sell and item size, rough stock volume, monthly order count, and where your customers are.',
+          link: { href: '#contact', label: 'Go to Get a quote →' },
+        };
+      }
+
+      if (/(messenger|facebook|phone|call|email|contact|human|agent|talk)/.test(q)) {
+        if (hasMessenger) {
+          return {
+            text: 'You can reach our team directly on Messenger using the floating Messenger button or the link below.',
+            link: { href: messengerUrl, label: 'Open Messenger →', external: true },
+          };
+        }
+        if (ctaHref && ctaLabel) {
+          return {
+            text: 'You can reach our team directly using the link below.',
+            link: { href: ctaHref, label: `${ctaLabel} →` },
+          };
+        }
+        return {
+          text: `Our phone line, email and Messenger open with our launch. Until then, check the quote checklist below or visit us in ${address}.`,
+          link: { href: '#contact', label: 'Go to quote section →' },
+        };
+      }
+
+      if (/^(hi|hello|hey|kumusta|good\s*(morning|afternoon|evening))\b/.test(q)) {
+        return {
+          text: 'Hello! What can I help you with today — warehousing (B2B/B2C), same day delivery, domestic delivery, or getting a quote?',
+        };
+      }
+
+      if (/(thank|salamat|ty\b|thanks)/.test(q)) {
+        return {
+          text: "You're welcome! Let me know if you have any other questions about storing or shipping with Boxmate.",
+        };
+      }
+
+      return {
+        text: 'Boxmate handles Warehousing (B2B and B2C), Domestic delivery, and Same day delivery from General Trias, Cavite. Try one of the quick topics below or jump to our quote section.',
+        link: { href: '#contact', label: 'Go to Get a quote →' },
+      };
+    }
+
+    function appendMessage(role: 'user' | 'bot', text: string, link?: BotReply['link']) {
+      if (!messagesEl) return;
+      const bubble = document.createElement('div');
+      bubble.className = `msg msg-${role}`;
+      const p = document.createElement('p');
+      p.textContent = text;
+      bubble.appendChild(p);
+
+      if (link) {
+        const a = document.createElement('a');
+        a.className = 'msg-link';
+        a.href = link.href;
+        a.textContent = link.label;
+        if (link.external) {
+          a.target = '_blank';
+          a.rel = 'noopener';
+        } else if (link.href.startsWith('#')) {
+          a.addEventListener('click', () => {
+            if (window.innerWidth <= 640) closeChat();
+          });
+        }
+        bubble.appendChild(a);
+      }
+
+      messagesEl.appendChild(bubble);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function submitQuestion(text: string) {
+      const cleaned = text.trim();
+      if (!cleaned) return;
+      appendMessage('user', cleaned);
+      const reply = getReply(cleaned);
+      window.setTimeout(() => {
+        appendMessage('bot', reply.text, reply.link);
+      }, 160);
+    }
+
+    function syncInputState() {
+      if (!inputEl || !inputWrap) return;
+      inputWrap.classList.toggle('has-value', inputEl.value.length > 0);
+    }
+
+    function openChat() {
+      if (!panel || !toggleBtn) return;
+      panel.hidden = false;
+      if (messagesEl) messagesEl.scrollTop = messagesEl.scrollHeight;
+      requestAnimationFrame(() => panel.classList.add('open'));
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      toggleBtn.setAttribute('aria-label', 'Close Boxmate assistant');
+      if (iconOpen) iconOpen.hidden = true;
+      if (iconClose) iconClose.hidden = false;
+      window.setTimeout(() => inputEl?.focus(), 60);
+    }
+
+    function closeChat(restoreFocus = false) {
+      if (!panel || !toggleBtn || panel.hidden) return;
+      panel.classList.remove('open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.setAttribute('aria-label', 'Open Boxmate assistant');
+      if (iconOpen) iconOpen.hidden = false;
+      if (iconClose) iconClose.hidden = true;
+      window.setTimeout(() => {
+        if (!panel.classList.contains('open')) panel.hidden = true;
+      }, 250);
+      if (restoreFocus) toggleBtn.focus();
+    }
+
+    toggleBtn?.addEventListener('click', () => {
+      if (!panel) return;
+      if (panel.hidden) openChat();
+      else closeChat();
+    });
+
+    closeBtn?.addEventListener('click', () => closeChat(true));
+
+    resetBtn?.addEventListener('click', () => {
+      if (!messagesEl) return;
+      messagesEl.innerHTML = '';
+      appendMessage('bot', greetingText);
+      inputEl?.focus();
+    });
+
+    quickBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const topic = btn.dataset.quick || btn.textContent || '';
+        submitQuestion(topic);
+      });
+    });
+
+    const handleSend = () => {
+      if (!inputEl) return;
+      const value = inputEl.value;
+      if (!value.trim()) return;
+      inputEl.value = '';
+      syncInputState();
+      submitQuestion(value);
+      inputEl.focus();
+    };
+
+    sendBtn?.addEventListener('click', handleSend);
+    inputEl?.addEventListener('input', syncInputState);
+    inputEl?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSend();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel && !panel.hidden) {
+        closeChat(true);
+      }
+    });
+  }
+</script>

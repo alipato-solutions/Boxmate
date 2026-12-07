@@ -26,6 +26,7 @@ Everything here was written for the proposal. Replace it with real information b
 - **Reviews:** Carla M. (online skincare shop, Imus), Ramon D. (hardware distributor, Dasmariñas), Joanna P. (corporate gifts supplier, Bacoor). Invented, no real clients.
 - **FAQ:** all six answers (`src/data/faq.json`).
 - **Quote section:** the four "have these ready" items, and the hours "Monday to Saturday, 8:00 am to 6:00 pm, same day bookings until 12:00 noon".
+- **Floating Messenger & chatbot** (`src/components/FloatingChat.astro`): the Messenger button currently scrolls to `#contact` because no Messenger/Facebook URL exists yet — once `messenger` or `facebook` is added to `src/data/site.json`, it automatically links straight to Messenger. The Boxmate Assistant chatbot answers sample FAQ/coverage/hours/quote questions client-side; update or connect it to a live chat tool before launch.
 - **Wordmark:** a lime square plus "Boxmate" in text. It stands in for a logo; it is not a logo design.
 
 ## Stand-in photos
